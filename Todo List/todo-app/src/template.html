@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Docket</title>
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <span class="brand-mark">&#9776;</span>
+        <span class="brand-name">Docket</span>
+      </div>
+
+      <nav id="project-list" aria-label="Catalogs"></nav>
+
+      <button id="new-project-btn" type="button" class="ghost-btn">
+        + New catalog
+      </button>
+    </aside>
+
+    <main id="main">
+      <header id="main-header">
+        <div>
+          <p class="eyebrow">Catalog</p>
+          <h1 id="active-project-name">—</h1>
+        </div>
+        <button id="new-todo-btn" type="button" class="primary-btn">
+          + New card
+        </button>
+      </header>
+
+      <div id="todo-list" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <dialog id="todo-dialog">
+    <form id="todo-form" method="dialog">
+      <h2 id="todo-form-title">New card</h2>
+
+      <label for="todo-title">Title</label>
+      <input id="todo-title" name="title" type="text" required maxlength="80" />
+
+      <label for="todo-description">Description</label>
+      <textarea id="todo-description" name="description" rows="3"></textarea>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="todo-duedate">Due date</label>
+          <input id="todo-duedate" name="dueDate" type="date" required />
+        </div>
+        <div class="field">
+          <label for="todo-priority">Priority</label>
+          <select id="todo-priority" name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="todo-project">Catalog</label>
+      <select id="todo-project" name="projectId"></select>
+
+      <label for="todo-notes">Notes</label>
+      <textarea id="todo-notes" name="notes" rows="2"></textarea>
+
+      <div class="dialog-actions">
+        <button type="button" id="todo-delete-btn" class="text-btn danger" hidden>
+          Delete card
+        </button>
+        <div class="dialog-actions-right">
+          <button type="button" id="todo-cancel-btn" class="text-btn">Cancel</button>
+          <button type="submit" id="todo-save-btn" class="primary-btn">Save card</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="project-dialog">
+    <form id="project-form" method="dialog">
+      <h2>New catalog</h2>
+      <label for="project-name">Name</label>
+      <input id="project-name" name="name" type="text" required maxlength="40" />
+      <div class="dialog-actions">
+        <div class="dialog-actions-right">
+          <button type="button" id="project-cancel-btn" class="text-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Create</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
